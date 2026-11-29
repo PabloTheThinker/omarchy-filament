@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.pablothethinker.filament",
+  "name": "Filament",
+  "version": "1.0.0",
+  "author": "Pablo",
+  "description": "A filament of your voice, the words as you say them, and Enter to send the take.",
+  "kinds": ["service", "bar-widget"],
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "Widget.qml"
+  },
+  "service": {
+    "displayName": "Filament",
+    "description": "Shows the listening card while Voxtype is recording or transcribing."
+  },
+  "barWidget": {
+    "displayName": "Filament",
+    "description": "Click to speak. Right-click for controls.",
+    "category": "Audio",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
