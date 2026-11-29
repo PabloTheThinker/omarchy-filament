@@ -6,6 +6,12 @@ While a take is open, the card shows a hairline waveform of the microphone and t
 
 The words on the card stay on the card. This plugin never types, copies, or pastes them.
 
+## The card
+
+![The line and the words while a take is open](assets/listening.png)
+
+![Enter sends the take after a quiet pause](assets/enter.png)
+
 ## Install
 
 Set up Voxtype with Omarchy’s installer if it is not already the dictation backend. That installs Voxtype and wtype, downloads the speech model, and starts the user service. It also turns on Omarchy’s dictation keys: Alt+Space toggles a take, and holding Right Alt is push-to-talk.
