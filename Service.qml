@@ -33,7 +33,8 @@ Item {
       raw = String(root.manifest.__sourceDir)
     if (raw.indexOf("file://") === 0)
       raw = raw.substring(7)
-    if (raw.endsWith("/"))
+    // charAt, not endsWith: the shell's QML engine is not guaranteed to have it.
+    if (raw.length > 0 && raw.charAt(raw.length - 1) === "/")
       raw = raw.substring(0, raw.length - 1)
     if (raw.length === 0)
       return ""
@@ -301,7 +302,8 @@ Item {
       }
     }
     onRunningChanged: {
-      if (!preview.running && root.recording) previewRetry.restart()
+      if (!preview.running && root.recording && root.scriptFile.length > 0)
+        previewRetry.restart()
     }
   }
 
@@ -327,7 +329,8 @@ Item {
     id: previewRetry
     interval: 1500
     onTriggered: {
-      if (root.recording && !preview.running) preview.running = true
+      if (root.recording && root.scriptFile.length > 0 && !preview.running)
+        preview.running = true
     }
   }
 
@@ -339,11 +342,17 @@ Item {
     onTriggered: previewView.reload()
   }
 
+  onScriptFileChanged: {
+    if (root.recording && root.scriptFile.length > 0 && !preview.running)
+      preview.running = true
+  }
+
   onRecordingChanged: {
     bridgeRetry.stop()
     previewRetry.stop()
     bridge.running = root.recording
-    preview.running = root.recording
+    // An empty path would launch `bash ""` and never recover.
+    preview.running = root.recording && root.scriptFile.length > 0
     if (!root.recording) wave.requestPaint()
   }
 

@@ -81,6 +81,9 @@ mkdir -p "$dir"
 printf '%s\n' "started $(date +%s)" > "$dir/status"
 if ! command -v python3 >/dev/null 2>&1 || ! command -v pw-record >/dev/null 2>&1; then
   printf '%s\n' "preview tools missing $(date +%s)" >> "$dir/status"
+  # Stay up so the card does not relaunch this script every second.
+  # The waveform does not use this process. The shell stops it with the take.
+  sleep infinity
   exit 0
 fi
 printf '%s\n' '{"text":"","at_ms":0}' > "$out"

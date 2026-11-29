@@ -47,6 +47,7 @@ Panel {
 
   function setState(value) {
     var next = String(value || "").trim()
+    if (next === "streaming") next = "recording"
     if (next !== "recording" && next !== "transcribing") next = "idle"
     if (next === root.voiceState) return
     if (next === "recording") root.elapsedSec = 0
